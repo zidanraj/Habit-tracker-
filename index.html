@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZIDAN HABIT TRACKER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-z">Z</span><span class="brand-rest">IDAN</span>
+        <span class="brand-sub">HABIT TRACKER</span>
+      </div>
+      <div class="header-streak" id="headerStreak">
+        <span class="streak-fire">🔥</span>
+        <span class="streak-count" id="streakCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MONTH NAVIGATOR -->
+  <section class="month-nav">
+    <button class="month-btn" id="prevMonth" aria-label="Previous month">&#8249;</button>
+    <div class="month-display">
+      <span class="month-name" id="monthName">January</span>
+      <span class="month-year" id="monthYear">2025</span>
+    </div>
+    <button class="month-btn" id="nextMonth" aria-label="Next month">&#8250;</button>
+  </section>
+
+  <!-- PROGRESS BAR -->
+  <section class="progress-section">
+    <div class="progress-meta">
+      <span class="progress-label">TODAY'S PROGRESS</span>
+      <span class="progress-pct" id="progressPct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- HABITS GRID -->
+    <div class="habits-grid" id="habitsGrid">
+      <!-- Habit cards injected here -->
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="empty-icon">⚡</div>
+      <p class="empty-title">No habits yet.</p>
+      <p class="empty-sub">Hit + to build your first streak.</p>
+    </div>
+
+  </main>
+
+  <!-- MONTHLY CALENDAR VIEW -->
+  <section class="monthly-section" id="monthlySection" style="display:none;">
+    <div class="monthly-header">
+      <span class="monthly-title">MONTHLY VIEW</span>
+      <button class="close-monthly" id="closeMonthly">✕</button>
+    </div>
+    <div class="habit-select-row">
+      <label class="habit-select-label">Habit:</label>
+      <select class="habit-select" id="calendarHabitSelect"></select>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="navToday" aria-label="Today">
+      <span class="nav-icon">⚡</span>
+      <span class="nav-label">Today</span>
+    </button>
+    <button class="nav-btn" id="navMonthly" aria-label="Monthly">
+      <span class="nav-icon">📅</span>
+      <span class="nav-label">Monthly</span>
+    </button>
+    <button class="nav-btn add-btn" id="navAdd" aria-label="Add habit">
+      <span class="nav-icon">+</span>
+    </button>
+    <button class="nav-btn" id="navStats" aria-label="Stats">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Stats</span>
+    </button>
+    <button class="nav-btn" id="navEdit" aria-label="Edit">
+      <span class="nav-icon">✏️</span>
+      <span class="nav-label">Edit</span>
+    </button>
+  </nav>
+
+  <!-- ADD / EDIT HABIT MODAL -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none;">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <span class="modal-title" id="modalTitle">NEW HABIT</span>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label">Name</label>
+          <input class="field-input" id="habitName" type="text" placeholder="e.g. Run 5km" maxlength="30" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Icon</label>
+          <div class="emoji-picker" id="emojiPicker">
+            <span data-emoji="🏃">🏃</span><span data-emoji="💪">💪</span>
+            <span data-emoji="📚">📚</span><span data-emoji="💧">💧</span>
+            <span data-emoji="🧘">🧘</span><span data-emoji="🎯">🎯</span>
+            <span data-emoji="✍️">✍️</span><span data-emoji="🎵">🎵</span>
+            <span data-emoji="🍎">🍎</span><span data-emoji="😴">😴</span>
+            <span data-emoji="🧠">🧠</span><span data-emoji="⚡">⚡</span>
+            <span data-emoji="🔥">🔥</span><span data-emoji="🌿">🌿</span>
+            <span data-emoji="💻">💻</span><span data-emoji="🎨">🎨</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Color</label>
+          <div class="color-picker" id="colorPicker">
+            <span data-color="#7B2FFF" style="background:#7B2FFF;"></span>
+            <span data-color="#00E5FF" style="background:#00E5FF;"></span>
+            <span data-color="#FF2D78" style="background:#FF2D78;"></span>
+            <span data-color="#00FF87" style="background:#00FF87;"></span>
+            <span data-color="#FFB800" style="background:#FFB800;"></span>
+            <span data-color="#FF6B35" style="background:#FF6B35;"></span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Target (days/week)</label>
+          <div class="freq-row">
+            <button class="freq-btn" id="freqMinus">−</button>
+            <span class="freq-val" id="freqVal">7</span>
+            <button class="freq-btn" id="freqPlus">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-save" id="btnSave">SAVE HABIT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS PANEL -->
+  <div class="stats-overlay" id="statsOverlay" style="display:none;">
+    <div class="stats-card">
+      <div class="stats-header">
+        <span class="stats-title">STATS</span>
+        <button class="modal-close" id="statsClose">✕</button>
+      </div>
+      <div class="stats-body" id="statsBody"></div>
+    </div>
+  </div>
+
+  <!-- EDIT MODE OVERLAY -->
+  <div class="edit-overlay" id="editOverlay" style="display:none;">
+    <div class="edit-card">
+      <div class="edit-header">
+        <span class="edit-title">MANAGE HABITS</span>
+        <button class="modal-close" id="editClose">✕</button>
+      </div>
+      <div class="edit-list" id="editList"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
